@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Nigeria's remarkable landscapes, culture, heritage and hidden gems with Naija Explorer.">
+  <meta name="theme-color" content="#123e32">
+  <title>Naija Explorer — Discover Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" aria-label="Naija Explorer home"><span class="brand-mark" aria-hidden="true">N<span>✦</span></span><span>Naija<span class="brand-light">Explorer</span></span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span></button>
+      <nav id="primary-nav" class="nav" aria-label="Primary navigation"><a href="#home" class="active">Home</a><a href="#explore">Explore</a><a href="#about">Our story</a><a class="nav-cta" href="#explore">Discover places <span>↗</span></a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content wrap"><p class="eyebrow hero-eyebrow"><span></span> YOUR NEXT ADVENTURE STARTS HERE</p><h1>See Nigeria<br><em>differently.</em></h1><p class="hero-copy">From ancient wonders to breathtaking landscapes, discover the places and stories that make Nigeria extraordinary.</p><a href="#explore" class="btn btn-primary">Explore destinations <span>↗</span></a><div class="hero-meta"><span>36 states</span><span class="dot"></span><span>Countless stories</span><span class="dot"></span><span>One incredible country</span></div></div>
+      <div class="hero-caption">ZUMA ROCK · NIGER</div>
+    </section>
+    <section class="intro wrap" id="about"><div class="intro-label"><span class="eyebrow">THE BEAUTY OF HOME</span><span class="line"></span></div><div class="intro-text"><h2>More than a destination.<br><span>A whole world to discover.</span></h2><p>Nigeria is full of unforgettable places — waterfalls hidden in forests, ancient kingdoms, lively cities and quiet coastlines. Let curiosity lead you.</p></div></section>
+    <section class="explore-section" id="explore"><div class="wrap"><div class="section-head"><div><p class="eyebrow">START EXPLORING</p><h2>Find your <span>next escape.</span></h2></div><p class="section-note">A first glimpse of places worth the journey.</p></div><div class="filters" aria-label="Destination categories"><button class="filter-chip active" data-filter="all">All places</button><button class="filter-chip" data-filter="nature">Nature</button><button class="filter-chip" data-filter="culture">Culture</button><button class="filter-chip" data-filter="history">History</button><button class="filter-chip" data-filter="landmark">Landmarks</button></div><div id="destination-grid" class="destination-grid" aria-live="polite"><div class="loading">Discovering destinations…</div></div><div class="api-status" id="api-status"><span class="status-dot"></span><span>Destination guide loaded from local data. External enrichment is available for testing.</span></div></div></section>
+    <section class="api-section"><div class="wrap api-panel"><div><p class="eyebrow">WEEK 5 · API FOUNDATION</p><h2>Connecting stories<br>to the wider web.</h2><p>Test our early connections to public knowledge and map services. This is a development check, not a visitor-facing feature yet.</p></div><div class="api-tests"><button class="api-test" data-api="wiki"><span>01</span><span><strong>Wikipedia</strong><small>Retrieve an article summary</small></span><span class="test-action">Test ↗</span></button><button class="api-test" data-api="commons"><span>02</span><span><strong>Wikimedia Commons</strong><small>Search destination photographs</small></span><span class="test-action">Test ↗</span></button><button class="api-test" data-api="map"><span>03</span><span><strong>OpenStreetMap</strong><small>Look up place coordinates</small></span><span class="test-action">Test ↗</span></button><div id="api-results" role="status" aria-live="polite"></div></div></div></section>
+    <section class="closing wrap"><div><p class="eyebrow">YOUR JOURNEY, YOUR STORY</p><h2>There is always<br><span>more to Nigeria.</span></h2></div><a href="#explore" class="btn btn-dark">Start discovering <span>↗</span></a></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="#home"><span class="brand-mark">N<span>✦</span></span><span>Naija<span class="brand-light">Explorer</span></span></a><p>Made with curiosity. Celebrating Nigeria.</p><span>© <span id="year"></span> Naija Explorer</span></div></footer>
+</body>
+</html>
