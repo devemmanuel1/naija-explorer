@@ -51,3 +51,22 @@ After pushing the project to GitHub, open **Settings → Pages**, choose deploym
 - **Source:** GitHub repository URL
 - **Site:** GitHub Pages URL (after deployment)
 - **Planning:** [Trello board](https://trello.com/b/tSiHWseG/naija-explorer-project-development-board)
+
+
+## Week 6 — Destination discovery
+
+The Week 6 update extends the destination directory with:
+
+- Text search across destination names, states, categories, tags and descriptions.
+- Combined category and state filtering.
+- Favourite destinations saved in browser `localStorage`, including a favourites-only view.
+- A random destination action that opens the selected destination's detail page.
+- A dedicated detail page for each destination, using its ID in the URL.
+- Wikipedia summaries, Wikimedia Commons photo results with available attribution/licence/source details, and an OpenStreetMap location lookup.
+- Fallback messages so the locally stored destination description and coordinates remain available when an external API cannot be reached.
+
+The Week 5 API connection test buttons remain on the homepage.
+
+### Running and checking the project
+
+Run the site through a local web server so the JSON file and JavaScript modules can load. Check search, category/state filters, favourites persistence after refresh, the random destination action, destination detail pages, and API fallback messages. External API results require an internet connection and may be rate-limited or temporarily unavailable.
