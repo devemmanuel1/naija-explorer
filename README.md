@@ -5,7 +5,6 @@ Naija Explorer is a responsive destination-discovery website that introduces vis
 ## Live project
 
 - **Website:** https://devemmanuel1.github.io/naija-explorer/
-- **GitHub repository:** https://github.com/devemmanuel1/naija-explorer
 - **Project board:** https://trello.com/b/tSiHWseG/naija-explorer-project-development-board
 
 ## Features
