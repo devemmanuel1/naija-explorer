@@ -17,7 +17,9 @@ function cleanMetadata(value = '') {
 function getFavourites() {
   try {
     const value = JSON.parse(localStorage.getItem(FAVOURITES_KEY) || '[]');
-    return Array.isArray(value) ? value : [];
+    return Array.isArray(value)
+      ? [...new Set(value.filter(id => typeof id === 'string'))]
+      : [];
   } catch {
     return [];
   }
@@ -64,6 +66,7 @@ function renderGallery(images) {
     return `
       <figure class="gallery-item">
         <img src="${escapeHTML(image.url)}" alt="${escapeHTML(description || title)}" loading="lazy">
+        <span class="image-fallback" aria-hidden="true" hidden>Photograph unavailable</span>
         <figcaption>
           <span>${escapeHTML(title || 'Wikimedia Commons photograph')}</span>
           <small>${escapeHTML(attribution || 'Wikimedia Commons')}</small>
@@ -71,6 +74,13 @@ function renderGallery(images) {
         </figcaption>
       </figure>`;
   }).join('');
+
+  gallery.querySelectorAll('img').forEach(image => {
+    image.addEventListener('error', () => {
+      image.hidden = true;
+      image.nextElementSibling.hidden = false;
+    }, { once: true });
+  });
 }
 
 async function loadEnrichment(destination) {
@@ -143,6 +153,7 @@ async function init() {
       <article class="detail-layout">
         <div class="detail-cover">
           <img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.imageAlt || destination.name)}">
+          <span class="image-fallback detail-image-fallback" aria-hidden="true" hidden>Destination image unavailable</span>
           <span class="category-tag">${escapeHTML(destination.category)}</span>
         </div>
         <div class="detail-content">
@@ -174,6 +185,12 @@ async function init() {
       </section>
       <p id="detail-status" class="api-note" role="status" aria-live="polite"></p>
       <p class="detail-back"><a class="back-link" href="index.html#explore">← Back to all destinations</a></p>`;
+
+    const coverImage = document.querySelector('.detail-cover img');
+    coverImage.addEventListener('error', () => {
+      coverImage.hidden = true;
+      coverImage.nextElementSibling.hidden = false;
+    }, { once: true });
 
     const favouriteButton = document.querySelector('#detail-favourite');
     const isSaved = getFavourites().includes(destination.id);

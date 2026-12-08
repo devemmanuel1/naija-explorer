@@ -67,6 +67,16 @@ naija-explorer/
     └── details.js
 ```
 
+## Automated project checks
+
+Run the built-in validation script from the project root with Node.js:
+
+```bash
+node tests/validate-project.mjs
+```
+
+The script checks destination data, unique IDs, required page structure, local file references and key implementation safeguards. It does not replace browser testing or verify live external services.
+
 ## Testing checklist
 
 - [ ] The home page loads and displays the destination cards.
@@ -79,6 +89,10 @@ naija-explorer/
 - [ ] A destination without a valid ID shows the not-found message.
 - [ ] Wikipedia, Wikimedia Commons and Nominatim either return results or show their fallback messages.
 - [ ] The layout and controls work at desktop and mobile widths.
+
+## Week 7 quality improvements
+
+The Week 7 review added API request timeouts, graceful fallbacks for failed destination and gallery images, more reliable favourites feedback, stale-favourite filtering, Escape-key support for the mobile navigation, and a lightweight Node.js validation script. See `WEEK7-IMPLEMENTATION.md` for the changes and the remaining manual checks.
 
 ## Image review note
 

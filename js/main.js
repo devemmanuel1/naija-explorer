@@ -17,7 +17,9 @@ function escapeHTML(value = '') {
 function getFavourites() {
   try {
     const stored = JSON.parse(localStorage.getItem(FAVOURITES_KEY) || '[]');
-    return Array.isArray(stored) ? stored : [];
+    if (!Array.isArray(stored)) return [];
+    const validIds = new Set(destinations.map(destination => destination.id));
+    return [...new Set(stored.filter(id => typeof id === 'string' && validIds.has(id)))];
   } catch {
     return [];
   }
@@ -116,6 +118,7 @@ function createCard(destination) {
     <article class="destination-card">
       <div class="destination-image">
         <img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.imageAlt || destination.name)}" loading="lazy">
+        <span class="image-fallback" aria-hidden="true" hidden>Destination image unavailable</span>
         <span class="category-tag">${escapeHTML(destination.category)}</span>
         <button class="favourite-button ${isSaved ? 'is-saved' : ''}"
           data-favourite="${escapeHTML(destination.id)}" type="button"
@@ -140,6 +143,13 @@ function render() {
   grid.innerHTML = shown.length
     ? shown.map(createCard).join('')
     : '<div class="empty-state">No destinations match your search. Try changing your filters.</div>';
+
+  grid.querySelectorAll('.destination-image img').forEach(image => {
+    image.addEventListener('error', () => {
+      image.hidden = true;
+      image.nextElementSibling.hidden = false;
+    }, { once: true });
+  });
 
   const summary = document.querySelector('#results-summary');
   if (summary) {
@@ -171,11 +181,12 @@ grid.addEventListener('click', event => {
   const updated = saved.includes(id)
     ? saved.filter(savedId => savedId !== id)
     : [...saved, id];
-  if (!saveFavourites(updated)) {
-    const summary = document.querySelector('#results-summary');
-    if (summary) summary.textContent = 'Your browser could not save favourites.';
-  }
+  const savedSuccessfully = saveFavourites(updated);
   render();
+  if (!savedSuccessfully) {
+    const summary = document.querySelector('#results-summary');
+    if (summary) summary.textContent = 'Your browser could not save favourites. Check your browser storage settings and try again.';
+  }
 });
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -188,6 +199,14 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
 }));
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  }
+});
 
 // Retain the Week 5 API connection tests while reusing the API helper module.
 document.querySelectorAll('.api-test').forEach(button => {

@@ -3,9 +3,24 @@ const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const NOMINATIM_API = 'https://nominatim.openstreetmap.org/search';
 
 async function requestJson(url, service) {
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) throw new Error(`${service} returned HTTP ${response.status}`);
-  return response.json();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`${service} returned HTTP ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error(`${service} request timed out. Please try again later.`);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export async function fetchWikipediaSummary(title) {
